@@ -64,8 +64,28 @@ public class EmailApiPropertiesConfiguration {
     private static final String EMAIL_THREADPOOL_THREAD_NAME_PREFIX_ENV = "EMAIL_THREADPOOL_THREAD_NAME_PREFIX";
     private static final String EMAIL_THREADPOOL_THREAD_NAME_PREFIX_SYSPROP = "email.threadpool.thread-name-prefix";
 
+    private static final String AZURE_GRAPH_TENANT_ID_ENV = "AZURE_GRAPH_TENANT_ID";
+	private static final String AZURE_GRAPH_TENANT_ID_SYSPROP = "azure.graph.tenant-id";
 
-    /**
+	private static final String AZURE_GRAPH_CLIENT_ID_ENV = "AZURE_GRAPH_CLIENT_ID";
+	private static final String AZURE_GRAPH_CLIENT_ID_SYSPROP = "azure.GRAPH.client-id";
+
+	private static final String AZURE_GRAPH_CLIENT_SECRET_ENV = "AZURE_GRAPH_CLIENT_SECRET";
+	private static final String AZURE_GRAPH_CLIENT_SECRET_SYSPROP = "azure.GRAPH.client-secret";
+	
+	private static final String AZURE_GRAPH_USER_EMAIL_ENV = "AZURE_GRAPH_SENDER_EMAIL";
+	private static final String AZURE_GRAPH_USER_EMAIL_SYSPROP = "azure.graph.sender-email";
+    
+    
+    
+    public String getAzureGraphTenantId() { return getConfigurationProperty(AZURE_GRAPH_TENANT_ID_ENV, AZURE_GRAPH_TENANT_ID_SYSPROP, ""); }
+    public String getAzureGraphClientId() { return getConfigurationProperty(AZURE_GRAPH_CLIENT_ID_ENV, AZURE_GRAPH_CLIENT_ID_SYSPROP, ""); }
+    public String getAzureGraphClientSecret() { return getConfigurationProperty(AZURE_GRAPH_CLIENT_SECRET_ENV, AZURE_GRAPH_CLIENT_SECRET_SYSPROP, ""); }
+    public String getAzureGraphUserEmail() { return getConfigurationProperty(AZURE_GRAPH_USER_EMAIL_ENV, AZURE_GRAPH_USER_EMAIL_SYSPROP, ""); }
+    
+ 
+	
+	/**
      * @return the default email provider
      */
     public String getDefaultEmailProvider() {

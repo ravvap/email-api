@@ -92,5 +92,6 @@ public class SendEmailJob extends QuartzJobBean {
         String trackingPixel = "<img src=\"" + trackingUrl + "\" width=\"1\" height=\"1\" style=\"display:none;\" />";
         return content + trackingPixel;
     }
+	 
 
 }

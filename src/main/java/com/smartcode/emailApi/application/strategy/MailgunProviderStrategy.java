@@ -3,12 +3,14 @@ package com.smartcode.emailApi.application.strategy;
 
 import com.smartcode.emailApi.EmailApiPropertiesConfiguration;
 import com.smartcode.emailApi.EmailServiceException;
+
+import jakarta.mail.internet.AddressException;
+
 import com.mailgun.api.v3.MailgunMessagesApi;
 import com.mailgun.model.message.Message;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.mail.internet.AddressException;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

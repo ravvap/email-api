@@ -1,25 +1,31 @@
 package com.smartcode.emailApi.application.strategy;
 
-import com.amazonaws.services.simpleemail.AmazonSimpleEmailService;
-import com.amazonaws.services.simpleemail.model.*;
-import com.smartcode.emailApi.EmailServiceException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-
-import javax.activation.DataHandler;
-import javax.activation.DataSource;
-import javax.activation.FileDataSource;
-import javax.mail.Address;
-import javax.mail.MessagingException;
-import javax.mail.Session;
-import javax.mail.internet.*;
-import javax.mail.util.ByteArrayDataSource;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import com.amazonaws.services.simpleemail.AmazonSimpleEmailService;
+import com.amazonaws.services.simpleemail.model.RawMessage;
+import com.amazonaws.services.simpleemail.model.SendRawEmailRequest;
+import com.smartcode.emailApi.EmailServiceException;
+
+import jakarta.activation.DataHandler;
+import jakarta.activation.FileDataSource;
+import jakarta.mail.Address;
+import jakarta.mail.MessagingException;
+import jakarta.mail.Session;
+import jakarta.mail.internet.AddressException;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeBodyPart;
+import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
+import jakarta.mail.util.ByteArrayDataSource;
 
 @Component("AmazonSES")
 public class AmazonSESProviderStrategy implements ProviderStrategy {
@@ -80,7 +86,7 @@ public class AmazonSESProviderStrategy implements ProviderStrategy {
             if (inlineImages != null && !inlineImages.isEmpty()) {
                 for (File image : inlineImages) {
                     MimeBodyPart imagePart = new MimeBodyPart();
-                    DataSource dataSource = new FileDataSource(image);
+                    FileDataSource dataSource = new FileDataSource(image);
                     imagePart.setDataHandler(new DataHandler(dataSource));
                     imagePart.setHeader("Content-ID", "<" + image.getName() + ">");
                     multipart.addBodyPart(imagePart);
@@ -91,7 +97,7 @@ public class AmazonSESProviderStrategy implements ProviderStrategy {
             if (attachments != null && !attachments.isEmpty()) {
                 for (File attachment : attachments) {
                     MimeBodyPart attachmentPart = new MimeBodyPart();
-                    DataSource dataSource = new FileDataSource(attachment);
+                    FileDataSource dataSource = new FileDataSource(attachment);
                     attachmentPart.setDataHandler(new DataHandler(dataSource));
                     attachmentPart.setFileName(attachment.getName());
                     multipart.addBodyPart(attachmentPart);
@@ -102,7 +108,7 @@ public class AmazonSESProviderStrategy implements ProviderStrategy {
             if (imageDataSourceMap != null) {
                 for (Map.Entry<Long, byte[]> entry : imageDataSourceMap.entrySet()) {
                     MimeBodyPart imagePart = new MimeBodyPart();
-                    DataSource dataSource = new ByteArrayDataSource(entry.getValue(), "image/png");
+                    ByteArrayDataSource dataSource = new ByteArrayDataSource(entry.getValue(), "image/png");
                     imagePart.setDataHandler(new DataHandler(dataSource));
                     imagePart.setHeader("Content-ID", "<image" + entry.getKey() + ".png>");
                     multipart.addBodyPart(imagePart);

@@ -1,0 +1,16 @@
+spring:
+  liquibase:
+    enabled: false
+azure:
+  graph:
+    # Authentication (Standard / Local)
+    tenant-id: ${AZURE_GRAPH_TENANT_ID:your-tenant-id-guid}
+    client-id: ${AZURE_GRAPH_CLIENT_ID:your-client-id-guid}
+    client-secret: ${AZURE_GRAPH_CLIENT_SECRET:your-client-secret}
+    
+    # Email Settings
+    sender-email: ${AZURE_GRAPH_SENDER_EMAIL:"noreply@yourdomain.com"}
+    
+  # Optional: For standard Spring Cloud Azure integration
+  identity:
+    managed-identity-enabled: true # Set to true in Azure Environment
